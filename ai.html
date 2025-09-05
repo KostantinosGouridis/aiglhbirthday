@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Έκπληξη 💝</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Trebuchet MS', sans-serif;
+      background: linear-gradient(135deg, #ff6b9d, #ffa500, #ff69b4, #ff8c00);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease-in-out infinite;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    button {
+      padding: 20px 40px;
+      font-size: 1.5em;
+      border: none;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    #message {
+      display: none;
+      margin-top: 20px;
+      font-size: 2.5em;
+      color: #fff;
+      text-align: center;
+      font-weight: bold;
+      animation: glow 2s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0% { text-shadow: 0 0 10px #ff0080, 0 0 20px #ff0080, 0 0 30px #ff0080; }
+      50% { text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff69b4, 0 0 60px #ff69b4; }
+      100% { text-shadow: 0 0 10px #ff0080, 0 0 20px #ff0080, 0 0 30px #ff0080; }
+    }
+    #extra-message {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.8em;
+      color: #fff;
+      text-align: center;
+      font-style: italic;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+      animation-delay: 3s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 2em;
+      color: #ff1744;
+      animation: floatUp 6s linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(0.8); opacity: 1; }
+      to { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: red;
+      top: -10px;
+      opacity: 0.8;
+      animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button onclick="showSurprise()">Πάτησε για Έκπληξη 🎁</button>
+  
+  <div id="message">🍓❤️ΧΡΟΝΙΑ ΠΟΛΛΑ ΑΙΓΛΟΥΛΑ ΜΟΥ! ❤️🍊</div>
+  <div id="extra-message">Αίγλη μου μπορεί να σε γνωρίζω λίγο καιρό όμως έχω νιώσει πολύ κοντά μαζί σου. Είσαι φουλ ξεχωριστή και φουλ όμορφη . Σου εύχομαι χαρούμενη ενηλικίωση με υγεία και ευτυχία και να περάσεις αυτή την μέρα χαρούμενη και ευτυχισμένη. ΛΑΛΑΛΑΛΑΛΑΛΑΛΑ</div>
+
+  <script>
+    function showSurprise() {
+      document.querySelector("button").style.display = "none";
+      document.getElementById("message").style.display = "block";
+      createHearts();
+      createConfetti();
+
+      setTimeout(() => {
+        document.getElementById("extra-message").style.display = "block";
+      }, 3000);
+    }
+
+    function createHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }, 700);
+    }
+
+    function createConfetti() {
+      const colors = ["#ff69b4", "#ffa500", "#ff1744", "#ff8c00", "#ffffff"];
+      for (let i = 0; i < 80; i++) {
+        const piece = document.createElement("div");
+        piece.classList.add("confetti-piece");
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        piece.style.transform = `rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
